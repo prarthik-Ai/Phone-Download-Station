@@ -9,11 +9,17 @@
 
 Phone Download Station (PDS) is a small personal utility that lets a user submit a direct HTTP/HTTPS file URL from a Windows PC dashboard and have an Android phone download that file directly from the source. The phone saves the file to its shared `Download/PhoneStation` folder. The PC forwards the URL and does not download or relay the file itself.
 
-## 2. Business problem
+## 2. Product vision and long-term direction
+
+PDS is intended to become a polished PC-to-Android download-control system. The PC acts as the control centre for submitting and managing tasks; the Android phone performs the actual download directly from the source and stores the file locally. The longer-term vision includes persistent history, practical download controls, local and secured remote connectivity, and straightforward Windows `.exe` and Android `.apk` distribution.
+
+The current v0.1 prototype is only the first proof of this direction. Remote access, Tailscale, persistent history, pause/resume/cancel, speed/ETA, authentication, and native application packages are future goals, not current capabilities. The proposed version-by-version plan is in [Product Vision & Version Roadmap](PRODUCT_VISION_AND_ROADMAP.md).
+
+## 3. Business problem
 
 A user may be working at a Windows PC but prefer to have files stored on an Android phone. Manually copying URLs to the phone and starting each download there adds steps. PDS aims to make URL submission convenient from the PC while keeping the actual download and destination storage on the phone.
 
-## 3. Business objectives
+## 4. Business objectives
 
 1. Allow the user to submit a direct file URL from the PC.
 2. Have the Android device retrieve the file directly from the URL's host.
@@ -21,7 +27,7 @@ A user may be working at a Windows PC but prefer to have files stored on an Andr
 4. Provide basic connection and download-record visibility through the PC dashboard/API.
 5. Keep the v0.1 setup understandable and inexpensive by using Python, Flask and Termux.
 
-## 4. Stakeholders and users
+## 5. Stakeholders and users
 
 | Stakeholder | Interest / responsibility |
 |---|---|
@@ -32,7 +38,7 @@ A user may be working at a Windows PC but prefer to have files stored on an Andr
 
 The v0.1 prototype is designed for an individual user on a trusted private network. It is not currently a multi-user or enterprise service.
 
-## 5. Scope
+## 6. Scope
 
 ### 5.1 In scope for v0.1
 
@@ -55,7 +61,7 @@ The v0.1 prototype is designed for an individual user on a trusted private netwo
 - Downloading from services that require interactive login, cookies, DRM handling or special API flows.
 - Automatic discovery of the phone's IP address.
 
-## 6. Business process
+## 7. Business process
 
 1. The user connects the PC and Android phone to the same trusted Wi-Fi network.
 2. The user starts the Android engine in Termux.
@@ -66,7 +72,7 @@ The v0.1 prototype is designed for an individual user on a trusted private netwo
 7. Android retrieves the file from the source and writes it to the PhoneStation folder.
 8. The user checks the dashboard/API record and verifies the file in Android storage.
 
-## 7. Business requirements
+## 8. Business requirements
 
 | ID | Requirement | Priority |
 |---|---|---|
@@ -78,7 +84,7 @@ The v0.1 prototype is designed for an individual user on a trusted private netwo
 | BR-06 | Setup instructions must explain installation, IP configuration, operation and basic troubleshooting. | Must |
 | BR-07 | The system must clearly communicate that v0.1 is intended for a trusted private LAN and has no authentication. | Must |
 
-## 8. Assumptions and dependencies
+## 9. Assumptions and dependencies
 
 - The user has permission to download the linked file.
 - The URL is a direct HTTP/HTTPS resource accessible to the Android phone.
@@ -87,7 +93,7 @@ The v0.1 prototype is designed for an individual user on a trusted private netwo
 - Android has sufficient free storage and the source server permits the request.
 - The phone's LAN IP is known and correctly configured in the PC application.
 
-## 9. Constraints and risks
+## 10. Constraints and risks
 
 | Risk / constraint | Business impact | Mitigation for v0.1 |
 |---|---|---|
@@ -98,7 +104,7 @@ The v0.1 prototype is designed for an individual user on a trusted private netwo
 | Source URL restrictions | Some sites reject automated requests or require login. | Use direct file URLs from sources that permit direct downloads. |
 | No resume support | Interrupted large downloads must be restarted. | Use v0.1 for transfers where restarting is acceptable. |
 
-## 10. Business success criteria
+## 11. Business success criteria
 
 The v0.1 prototype meets its core business objective when all of the following are demonstrated on the user's own network:
 
@@ -108,6 +114,6 @@ The v0.1 prototype meets its core business objective when all of the following a
 - The file appears in `Internal Storage/Download/PhoneStation` and can be opened.
 - The current Android process reports the download as completed with a byte count.
 
-## 11. Release and acceptance note
+## 12. Release and acceptance note
 
 The packaged project is a prototype baseline. A successful API response alone is not sufficient for release acceptance: the user must verify the actual saved file on the phone. Security hardening and persistent download history are future work, not v0.1 capabilities.

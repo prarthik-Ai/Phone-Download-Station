@@ -11,6 +11,10 @@ PDS provides a Windows dashboard for sending direct file URLs to an Android phon
 
 **Core product principle:** the file travels from the source host to the Android phone. The PC is a control point, not a file-transfer relay.
 
+## 1.1 Product vision
+
+The long-term product vision is a polished PC-to-Android download-control system. The PC is the control centre; Android performs the actual source-to-phone transfer. The planned evolution includes persistent download management, progress and supported controls, secure local/remote connectivity, and distributable Windows and Android applications. See [Product Vision & Version Roadmap](PRODUCT_VISION_AND_ROADMAP.md) for the proposed v0.1–v1.0 plan.
+
 ## 2. Target user and primary use case
 
 **Target user:** an individual who uses a Windows PC and an Android phone on the same trusted Wi-Fi network and wants to initiate phone downloads from the PC.
@@ -145,4 +149,4 @@ A v0.1 build is accepted for personal use only after these tests pass:
 
 ## 11. Future roadmap (not included in v0.1)
 
-Potential future work, subject to prioritization and implementation, includes persistent Android history, robust progress/speed/ETA, pause/resume/cancel, queue controls, phone IP discovery, authenticated communication, encrypted remote access, and a packaged Android app. None of these should be represented as available until implemented and tested.
+The planned version sequence is: **v0.2** reliable download management and persistent history; **v0.3** hybrid local/remote connectivity with private networking and security; **v0.4** Windows `.exe` and Android `.apk` packaging and onboarding; **v1.0** stable integrated personal release. The detailed scope, caveats, and exit conditions are documented in [Product Vision & Version Roadmap](PRODUCT_VISION_AND_ROADMAP.md). These are planning targets only. None of the future features should be represented as available until implemented and tested.

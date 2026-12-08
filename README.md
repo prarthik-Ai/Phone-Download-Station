@@ -5,6 +5,12 @@
 
 Phone Download Station sends a direct HTTP/HTTPS file URL from a Windows PC dashboard to an Android phone. The Android phone downloads the file directly from the source and saves it to its shared `Download/PhoneStation` folder. The PC does not download and relay the file.
 
+## Product vision
+
+PDS is intended to become a polished PC-to-Android download-control system: the PC is the control centre, while the Android phone downloads files directly from their source and stores them locally. The longer-term direction includes persistent download management, secure local/remote connectivity, and simple Windows `.exe` plus Android `.apk` distribution. These are roadmap goals, not current v0.1 features.
+
+See [Product Vision & Version Roadmap](docs/PRODUCT_VISION_AND_ROADMAP.md) for the planned evolution from v0.1 through v1.0.
+
 ## Architecture
 
 - **Windows PC:** Flask dashboard/API (`app.py`), optional desktop window (`desktop.py`).
@@ -92,6 +98,7 @@ Submit a direct HTTP/HTTPS file URL in the dashboard. Confirm the file appears i
 
 - [Business Requirements Document (BRD)](docs/BRD.md)
 - [Product Requirements Document (PRD)](docs/PRD.md)
+- [Product vision & version roadmap](docs/PRODUCT_VISION_AND_ROADMAP.md)
 - [Real-world usage guide](docs/REAL_WORLD_USAGE_GUIDE.md)
 - [Windows setup](docs/WINDOWS_SETUP.md)
 - [API reference](docs/API.md)
